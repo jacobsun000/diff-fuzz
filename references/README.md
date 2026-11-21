@@ -1,7 +1,7 @@
 # Pinned library references
 
 These are independent Git checkouts, excluded from the parent repository.
-Sources have been inspected but have not yet been built or runtime-tested.
+Build and hard-coded comparison instructions are in [the project README](../README.md).
 
 | Directory | Tag | Commit | Clone source |
 | --- | --- | --- | --- |
