@@ -2,7 +2,7 @@
 
 The initial prototype builds the pinned musl and glibc sources and compares
 18 hard-coded cases using two statically linked C workers and a Rust checker.
-See [the proposal](proposal.md) and [reference versions](references/README.md).
+See [the proposal](docs/proposal.md) and [reference versions](references/README.md).
 
 ## Build and run
 
