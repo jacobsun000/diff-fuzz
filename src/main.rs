@@ -1,6 +1,51 @@
-use std::{error::Error, fs};
+use std::{env, error::Error, fs, path::Path};
+
+fn read_strtol_result(path: &Path) -> Result<(i64, usize, bool), Box<dyn Error>> {
+    let output = fs::read_to_string(path)?;
+    let fields: Vec<_> = output
+        .strip_suffix('\n')
+        .unwrap_or(&output)
+        .split('\t')
+        .collect();
+    if let [
+        "strtol",
+        "external",
+        value,
+        consumed,
+        range @ ("ERANGE" | "none"),
+    ] = fields.as_slice()
+        && let (Ok(value), Ok(consumed)) = (value.parse(), consumed.parse())
+    {
+        return Ok((value, consumed, *range == "ERANGE"));
+    }
+    Err(format!("Malformed strtol output in {}", path.display()).into())
+}
+
+fn compare_external(directory: &Path) -> Result<(), Box<dyn Error>> {
+    let musl = read_strtol_result(&directory.join("musl.tsv"))?;
+    let glibc = read_strtol_result(&directory.join("glibc.tsv"))?;
+    if musl != glibc {
+        return Err(format!(
+            "Unexpected strtol difference (value, consumed, range error): musl={musl:?}, glibc={glibc:?}"
+        )
+        .into());
+    }
+    println!(
+        "MATCH external: value={}, consumed={}, range_error={}",
+        musl.0, musl.1, musl.2
+    );
+    Ok(())
+}
 
 fn main() -> Result<(), Box<dyn Error>> {
+    let args: Vec<_> = env::args_os().skip(1).collect();
+    match args.as_slice() {
+        [] => {}
+        [mode, directory] if mode == "--strtol" => {
+            return compare_external(Path::new(directory));
+        }
+        _ => return Err("Usage: comparator [--strtol RESULTS_DIRECTORY]".into()),
+    }
     let musl = fs::read_to_string("build/results/musl.tsv")?;
     let glibc = fs::read_to_string("build/results/glibc.tsv")?;
     let left: Vec<_> = musl.lines().collect();

@@ -55,9 +55,26 @@ PASS: 18 cases, 14 matches, 4 expected differences; raw results in build/results
 Raw TSV files contain kind, case name, value/hash, consumed offset/errno, and
 range-error classification/unsafe caller match. Replay the checker with
 `cargo run --offline --quiet`; rerun the actual workers with
-`bash scripts/compare.sh`. The checker is specific to these fixtures and pins,
-not a general differential oracle. There is no fuzzing or coverage collection
+`bash scripts/compare.sh`. The fixed-suite expectations apply to these fixtures
+and library versions. There is no fuzzing or coverage collection
 yet, and these smoke checks do not replace either library's upstream test suite.
+
+## External `strtol` cases
+
+Put the base on the first line and the bytes to parse immediately after it.
+Use one or two ASCII digits for the base (0 or 2–36), followed by LF. The
+remaining bytes can be empty and can contain whitespace or newlines. NUL
+bytes are rejected. Both workers receive a snapshot of the same file.
+
+```sh
+printf '10\n -17tail' > /tmp/strtol-case
+bash scripts/compare.sh --strtol /tmp/strtol-case
+```
+
+The comparator checks the returned value, consumed byte count, and whether
+the call reported `ERANGE`. On failure, the script prints a replay command and
+keeps the original input, both workers' output, stderr, and exit statuses
+under `build/results/strtol/`. The default invocation runs the fixed suite.
 
 ## Verified baseline
 
