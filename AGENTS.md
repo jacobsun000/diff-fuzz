@@ -2,8 +2,14 @@
 
 ## Project Structure & Module Organization
 
-- `src/main.rs`: Rust comparator for the two workers' outputs.
-- `tests/libc_worker.c`: shared C worker with hard-coded `strtol` and `crypt` cases.
+- `src/main.rs`: Rust comparator for saved external strtol outputs.
+- `src/lib.rs`: shared external result parser.
+- `src/coverage.rs`: per-library transition feedback, corpus retention, and source reports.
+- `src/bin/fuzz-strtol.rs`: deterministic campaigns, failure recording, replay, and shrinking.
+- `tests/fuzz_runner.rs`: controlled-worker integration tests.
+- `tests/coverage_runtime.c`: target-scoped GCC trace-PC collection.
+- `tests/libc_worker.c`: C worker for external `strtol` inputs.
+- `scripts/libc-suite.py` and `scripts/suite/`: function-level comparison, input tables, history analysis and branch reports.
 - `scripts/`: local library builds and comparison execution.
 - `references/`: pinned musl and glibc checkouts; see its README for cloning instructions. Library sources are excluded from the parent repository.
 - `docs/`: proposal and progress report.
@@ -16,11 +22,16 @@ Run from the repository root on Linux x86-64 with GCC and the prerequisites list
 ```sh
 bash scripts/build-libs.sh musl   # Build and install local musl
 bash scripts/build-libs.sh glibc  # Build glibc with bundled libcrypt
-bash scripts/compare.sh          # Compile workers, run cases, compare outputs
-cargo run --offline --quiet      # Recheck existing build/results/*.tsv
+bash scripts/compare.sh --function strlen
+python3 -B tests/test_libc_suite.py
+python3 -B experiments/byte_ops/test_evaluate.py
+cargo test --offline
+bash scripts/fuzz-strtol.sh --seed 42 --cases 10000 --max-len 1024
+bash scripts/fuzz-coverage.sh --seed 42 --cases 10000 --max-len 1024
+python3 scripts/check-coverage.py
 cargo fmt --check
-cargo clippy --offline -- -D warnings
-bash -n scripts/build-libs.sh scripts/compare.sh
+cargo clippy --offline --all-targets -- -D warnings
+bash -n scripts/build-libs.sh scripts/build-workers.sh scripts/compare.sh scripts/fuzz-strtol.sh scripts/fuzz-coverage.sh
 ```
 
 Set `JOBS=8` to override the default four build jobs. Keep installations under `build/`; never replace the host libc.
@@ -31,7 +42,7 @@ Use English for code comments, documentation, and commit messages. Format Rust w
 
 ## Testing Guidelines
 
-The current integration test is `scripts/compare.sh`; no fuzzing framework or coverage threshold is configured. Expect 18 cases: 14 matches and four known long-password differences. When adding cases, update both the C worker and Rust comparison rules. Compare specified behavior, preserve raw outputs, and document expected differences. For comparator changes, verify that an unexpected result is rejected. Run formatting, lint, and shell syntax checks for relevant changes.
+Run `scripts/compare.sh` for per-function comparisons and `cargo test --offline` for generator and controlled-worker tests. Deterministic random campaigns are available through `scripts/fuzz-strtol.sh`; targeted library-internal coverage-guided campaigns use `scripts/fuzz-coverage.sh`. No coverage percentage threshold is configured. Preserve separate library coverage namespaces; retain inputs that add coverage to either side. Validate real instrumented workers with `scripts/check-coverage.py`. The pinned libraries have known differences. Check exact and semantic classifications in the reports. When adding a function, update the corresponding vector table and comparison rules. Compare specified behavior, preserve raw outputs, and document expected differences. For comparator changes, verify that an unexpected result is rejected. Run formatting, lint, and shell syntax checks for relevant changes.
 
 ## Commit & Pull Request Guidelines
 

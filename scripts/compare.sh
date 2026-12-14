@@ -1,52 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
-input=
-if (( $# != 0 )); then
-  if (( $# != 2 )) || [[ $1 != --strtol || ! -f $2 ]]; then
-    echo "Usage: $0 [--strtol INPUT_FILE]" >&2
-    exit 2
-  fi
-  input=$2
-  if [[ $input != /* ]]; then
-    input="$PWD/$input"
-  fi
-fi
 root=$(cd "$(dirname "$0")/.." && pwd)
+if [[ ${1:-} != --strtol ]]; then
+  exec python3 "$root/scripts/libc-suite.py" "$@"
+fi
+if [[ $# != 2 || ! -f $2 ]]; then
+  echo "Usage: $0 --strtol INPUT_FILE" >&2
+  exit 2
+fi
+input=$2
+if [[ $input != /* ]]; then
+  input="$PWD/$input"
+fi
 cd "$root"
-mkdir -p build/workers build/results
-workers=build/workers
-if [[ -n $input ]]; then
-  workers=$(mktemp -d build/workers/strtol.XXXXXXXX)
-  trap 'rm -rf -- "$workers"' EXIT
-fi
-common=(-std=c11 -O2 -Wall -Wextra -Werror -static -fno-pie -no-pie)
-build/install/musl/bin/musl-gcc "${common[@]}" tests/libc_worker.c \
-  -Wl,-Map,"$workers/musl.map" -o "$workers/musl"
-
-# Explicit startup objects, headers and archives prevent host libc/libxcrypt use.
-prefix="$root/build/install/glibc"
-gcc "${common[@]}" -nostdinc -isystem "$prefix/include" \
-  -isystem "$(gcc -print-file-name=include)" -idirafter /usr/include \
-  -idirafter /usr/include/x86_64-linux-gnu -nostdlib -nostartfiles \
-  "$prefix/lib/crt1.o" "$prefix/lib/crti.o" "$(gcc -print-file-name=crtbeginT.o)" \
-  tests/libc_worker.c -Wl,--start-group "$prefix/lib/libcrypt.a" \
-  "$prefix/lib/libc.a" -lgcc -lgcc_eh -Wl,--end-group \
-  "$(gcc -print-file-name=crtend.o)" "$prefix/lib/crtn.o" \
-  -Wl,-Map,"$workers/glibc.map" -o "$workers/glibc"
-for library in musl glibc; do
-  if readelf -l "$workers/$library" | grep -q INTERP; then
-    echo "Unexpected dynamic interpreter: $library" >&2
-    exit 1
-  fi
-done
-
-if [[ -z $input ]]; then
-  for library in musl glibc; do
-    LC_ALL=C TZ=UTC timeout 30s "$workers/$library" > "build/results/$library.tsv"
-  done
-  cargo run --offline --quiet
-  exit
-fi
+mkdir -p build/workers
+workers=$(mktemp -d build/workers/strtol.XXXXXXXX)
+trap 'rm -rf -- "$workers"' EXIT
+bash scripts/build-workers.sh "$workers"
 
 mkdir -p build/results/strtol
 run=$(mktemp -d build/results/strtol/case.XXXXXXXX)
