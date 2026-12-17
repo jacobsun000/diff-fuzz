@@ -16,11 +16,12 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
-from suite import wmemcmp_demo
+from suite import fuzzing, wmemcmp_demo
 from suite.branches import report
 from suite.catalog import CASES, generate
 from suite.dependencies import select
 from suite.engine import audit, run_phase
+from suite.rules import CATALOG, RuleError, load_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build/suite"
@@ -141,10 +142,86 @@ def options():
         metavar="COUNT",
         help="Record only signed ordering comparisons for the b928c723 demo",
     )
-    parser.add_argument("--seed", type=int, help="Ordering demo seed (default 42)")
+    parser.add_argument(
+        "--seed", type=int, help="Ordering demo or fuzzing base seed (default 42)"
+    )
+    parser.add_argument(
+        "--rules",
+        type=Path,
+        default=CATALOG,
+        help="Comparison rule catalog validated before any run (default rules/libc.json)",
+    )
+    parser.add_argument(
+        "--skip-unavailable",
+        action="store_true",
+        help="Exclude functions a library does not export and record the reasons",
+    )
+    fuzz = parser.add_argument_group("coverage-guided workload (opt-in, requires --history)")
+    fuzz.add_argument(
+        "--workload",
+        choices=["fixtures", "fuzz"],
+        default="fixtures",
+        help="fixtures replays registered examples (default); fuzz runs adapter campaigns",
+    )
+    fuzz_budget = fuzz.add_mutually_exclusive_group()
+    fuzz_budget.add_argument(
+        "--fuzz-cases", type=int, help="Inputs per API including seeds (default 10000)"
+    )
+    fuzz_budget.add_argument(
+        "--fuzz-seconds", type=float, help="Wall seconds per API, checked between batches"
+    )
+    fuzz.add_argument("--fuzz-batch", type=int, help="Inputs per worker batch")
+    fuzz.add_argument(
+        "--corpus", type=Path, help="Frozen starting corpus root (read only)"
+    )
+    fuzz.add_argument(
+        "--fuzz-cache",
+        type=Path,
+        default=fuzzing.CACHE,
+        help="Instrumented object and worker cache",
+    )
     args = parser.parse_args()
-    if args.seed is not None and args.wmemcmp_demo is None:
-        parser.error("--seed requires --wmemcmp-demo")
+    if args.seed is not None and args.wmemcmp_demo is None and args.workload != "fuzz":
+        parser.error("--seed requires --wmemcmp-demo or --workload fuzz")
+    try:
+        load_catalog(args.rules)
+    except RuleError as error:
+        parser.error(str(error))
+    if args.workload == "fuzz":
+        if not args.history:
+            parser.error("--workload fuzz requires --history BEFORE AFTER")
+        if any(
+            (
+                args.baseline,
+                args.branches,
+                args.list,
+                args.wmemcmp_demo is not None,
+                args.index is not None,
+                args.cases is not None,
+                args.seconds is not None,
+            )
+        ):
+            parser.error(
+                "--workload fuzz uses --fuzz-cases or --fuzz-seconds and no fixture options"
+            )
+        if (args.fuzz_cases is not None and args.fuzz_cases < 1) or (
+            args.fuzz_seconds is not None
+            and not (0 < args.fuzz_seconds < math.inf)
+        ) or (args.fuzz_batch is not None and args.fuzz_batch < 1):
+            parser.error("Fuzzing budgets and batch size must be positive and finite")
+        if args.fuzz_seconds is None and args.fuzz_cases is None:
+            args.fuzz_cases = 10000
+        if args.seed is None:
+            args.seed = 42
+    elif any(
+        (
+            args.fuzz_cases is not None,
+            args.fuzz_seconds is not None,
+            args.fuzz_batch is not None,
+            args.corpus,
+        )
+    ):
+        parser.error("Fuzzing options require --workload fuzz")
     if args.wmemcmp_demo is not None:
         if not 6 <= args.wmemcmp_demo <= 100000:
             parser.error("Choose 6 to 100000 comparisons including five boundary cases")
@@ -199,6 +276,29 @@ def options():
     return args, scope
 
 
+def compile_failures(source, logs):
+    """Map compiler errors to the check_ function whose vectors caused them."""
+    lines = source.read_text().splitlines()
+    owner = {}
+    current = None
+    for number, line in enumerate(lines, 1):
+        if line.startswith("static int check_"):
+            current = line[len("static int check_") :].split("(")[0]
+        owner[number] = current
+    broken = {}
+    for lib, log in logs.items():
+        for text in log.splitlines():
+            prefix = f"{source}:"
+            if not text.startswith(prefix) or ": error:" not in text:
+                continue
+            number = int(text[len(prefix) :].split(":")[0])
+            name = owner.get(number)
+            if name:
+                reason = text.split(": error:", 1)[1].strip()
+                broken.setdefault(name, f"{lib} build: {reason}")
+    return broken
+
+
 def workers(args, scope, out, meta):
     prefixes = {"after": INSTALL / "musl", "glibc": INSTALL / "glibc"}
     roots = []
@@ -218,6 +318,7 @@ def workers(args, scope, out, meta):
             "glibc": INSTALL / "glibc",
         }
     source = out / "suite.c"
+    scope = set(scope)
     generate(scope, source)
     binaries = {lib: out / lib for lib in prefixes}
     with ThreadPoolExecutor(args.jobs) as pool:
@@ -236,17 +337,44 @@ def workers(args, scope, out, meta):
             )
         )
         if scope - common:
-            raise ValueError(f"Missing shared symbols: {sorted(scope - common)}")
-        jobs = {
-            lib: pool.submit(build, source, prefix, binaries[lib])
-            for lib, prefix in prefixes.items()
-        }
+            if not args.skip_unavailable:
+                raise ValueError(f"Missing shared symbols: {sorted(scope - common)}")
+            meta["unavailable"] = {
+                name: "not exported by "
+                + ", ".join(lib for lib, names in inventories.items() if name not in names)
+                for name in sorted(scope - common)
+            }
+            scope -= set(meta["unavailable"])
+            meta["scope"] = sorted(scope)
+            generate(scope, source)
+        for _ in range(8 if args.skip_unavailable else 1):
+            jobs = {
+                lib: pool.submit(build, source, prefix, binaries[lib])
+                for lib, prefix in prefixes.items()
+            }
+            failed = {}
+            for lib, job in jobs.items():
+                try:
+                    job.result()
+                except subprocess.CalledProcessError:
+                    failed[lib] = binaries[lib].with_suffix(".log").read_text()
+            if not failed:
+                break
+            broken = compile_failures(source, failed) if args.skip_unavailable else {}
+            if not broken:
+                raise ValueError(f"Worker build failed for {sorted(failed)}; see {out}")
+            meta.setdefault("unavailable", {}).update(broken)
+            scope -= set(broken)
+            meta["scope"] = sorted(scope)
+            generate(scope, source)
+        else:
+            raise ValueError(f"Worker build still failing after exclusions; see {out}")
         meta["worker_cache_hits"] = {lib: job.result() for lib, job in jobs.items()}
     meta["sha256"] = {
         lib: hashlib.sha256(path.read_bytes()).hexdigest()
         for lib, path in binaries.items()
     }
-    return roots, binaries
+    return roots, binaries, scope
 
 
 def load_baseline(directory, meta, plan):
@@ -295,6 +423,163 @@ def record(out, label, records, elapsed, meta):
     return stats
 
 
+def compact(results):
+    """Per-policy totals and per-API evidence without the raw records."""
+    total = Counter()
+    exact = Counter()
+    findings = Counter()
+    per_api = {}
+    for api, r in sorted(results.items()):
+        total.update(r["classification"])
+        exact.update(r["exact"])
+        for key, finding in r["findings"].items():
+            findings[key] += finding["inputs"]
+        per_api[api] = {
+            k: r[k]
+            for k in (
+                "executed",
+                "elapsed_seconds",
+                "overshoot_seconds",
+                "retained",
+                "candidates",
+                "input_chain",
+                "outcome_chain",
+                "origins",
+                "statuses",
+                "frozen",
+                "classification",
+                "exact",
+                "before_after",
+            )
+        }
+        per_api[api]["transitions"] = {
+            role: w["transitions"] for role, w in r["workers"].items()
+        }
+        per_api[api]["findings"] = {
+            key: {"inputs": f["inputs"], "first": f["first"]}
+            for key, f in r["findings"].items()
+        }
+    return {
+        "apis": sorted(results),
+        "inputs": sum(r["executed"] for r in results.values()),
+        "classification": dict(total),
+        "exact": dict(exact),
+        "findings": dict(findings),
+        "per_api": per_api,
+    }
+
+
+def fuzz_workload(args, scope, out, meta, started):
+    """Opt-in coverage-guided campaigns over the APIs with input adapters."""
+    apis = scope & set(fuzzing.REQUIRED)
+    meta.update(
+        workload="fuzz",
+        seed=args.seed,
+        fuzz_budget={"cases": args.fuzz_cases, "seconds": args.fuzz_seconds},
+        fuzz_batch=args.fuzz_batch,
+        corpus=str(args.corpus) if args.corpus else None,
+        denominators={
+            "declared": len(scope),
+            "fuzzed": sorted(apis),
+            "fixture_only": len(scope - apis),
+        },
+        toolchain=fuzzing.toolchain(),
+    )
+    try:
+        roots = [
+            Path(
+                subprocess.check_output(
+                    ["bash", TOOLS / "history.sh", ref, str(args.jobs)], text=True
+                ).strip()
+            )
+            for ref in args.history
+        ]
+        meta["revisions"] = [root.parent.name for root in roots]
+        workers, metas, available, unavailable, hits = fuzzing.prepare(
+            roots, apis, args.fuzz_cache
+        )
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+        print(f"Preparation failed: {exc}. See {out}", file=sys.stderr)
+        (out / "summary.json").write_text(json.dumps(meta, indent=2))
+        return 2
+    meta["worker_cache_hits"] = hits
+    meta["workers"] = {
+        role: {
+            k: m.get(k)
+            for k in ("sha256", "key", "native", "instrumented_files", "unavailable")
+        }
+        for role, m in metas.items()
+    }
+    meta["unavailable"] = unavailable
+    meta["prepare_seconds"] = time.monotonic() - started
+    missing = sorted(api for api in apis if api not in available)
+    if missing:
+        print(
+            f"Required adapters unavailable: {missing}. See {out}/summary.json",
+            file=sys.stderr,
+        )
+        (out / "summary.json").write_text(json.dumps(meta, indent=2))
+        return 2
+    selected = apis
+    analysis_seconds = 0.0
+    if args.mode != "full":
+        start = time.monotonic()
+        selected, meta["analysis"] = select(
+            roots, meta["revisions"], apis, args.refresh_analysis
+        )
+        analysis_seconds = time.monotonic() - start
+        meta["analysis_seconds"] = analysis_seconds
+        meta["fallback"] = meta["analysis"].get("fallback")
+    meta["selected"] = sorted(selected)
+    budget = dict(
+        cases=args.fuzz_cases,
+        seconds=args.fuzz_seconds,
+        corpus=args.corpus,
+        batch=args.fuzz_batch,
+    )
+    results = {}
+    policies = {"incremental": selected, "full": apis}
+    if args.mode != "audit":
+        policies = {args.mode: policies[args.mode]}
+    for policy, targets in policies.items():
+        try:
+            rows, seconds = fuzzing.run_policy(
+                targets, workers, metas, out / "fuzz" / policy, args.seed, args.jobs,
+                **budget,
+            )
+        except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+            print(f"Campaign failed: {exc}", file=sys.stderr)
+            meta["campaign_error"] = str(exc)
+            (out / "summary.json").write_text(json.dumps(meta, indent=2))
+            return 2
+        results[policy] = rows
+        (out / (policy + ".json")).write_text(json.dumps(rows, indent=2))
+        stats = compact(rows)
+        stats["execution_seconds"] = seconds
+        # Incremental testing pays for selection; full testing does not.
+        stats["measured_seconds"] = seconds + (
+            analysis_seconds if policy == "incremental" else 0.0
+        )
+        meta[policy] = stats
+        print(policy, {k: stats[k] for k in ("inputs", "classification", "findings")},
+              f"{stats['measured_seconds']:.3f}s", flush=True)
+    if args.mode == "audit":
+        meta["missed"] = fuzzing.audit(
+            results["incremental"], results["full"], args.fuzz_cases is not None
+        )
+    rows = [r for group in results.values() for r in group.values()]
+    meta["changed"] = sorted(
+        {k.split("|")[0] for r in rows for k in r["findings"] if not k.endswith("magnitude-only") and "execution_error" not in k}
+    )
+    meta["total_seconds"] = time.monotonic() - started
+    (out / "summary.json").write_text(json.dumps(meta, indent=2))
+    if meta.get("missed") or any(r["classification"].get("execution_error") for r in rows):
+        return 2
+    return int(
+        any(r["exact"].get(k) for r in rows for k in ("introduced", "diverged"))
+    )
+
+
 def main():
     started = time.monotonic()
     os.chdir(ROOT)
@@ -315,8 +600,10 @@ def main():
         "index": args.index,
         "baseline": str(args.baseline) if args.baseline else None,
     }
+    if args.workload == "fuzz":
+        return fuzz_workload(args, scope, out, meta, started)
     try:
-        roots, binaries = workers(args, scope, out, meta)
+        roots, binaries, scope = workers(args, scope, out, meta)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print(f"Preparation failed: {exc}. See {out}", file=sys.stderr)
         return 2
@@ -398,7 +685,8 @@ def main():
                         )
                         dst[name]["rows"].extend(replay[name]["rows"])
                         meta.setdefault("audit_replay", []).append(replay)
-            meta["missed"] = audit(delta, full)
+            meta["skipped_errors"] = []
+            meta["missed"] = audit(delta, full, meta["skipped_errors"])
     candidates = []
     for name, result in records.items():
         for row in result["rows"]:

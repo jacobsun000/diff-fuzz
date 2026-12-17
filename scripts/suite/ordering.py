@@ -1,4 +1,12 @@
-"""Inspect recorded wmemcmp comparisons with synchronized gcov counts."""
+"""Play back recorded wmemcmp comparisons with synchronized gcov counts.
+
+This is a presentation aid. The rows come from a saved ordering run
+(recorded playback), the musl and glibc columns are measured gcov branches
+after each prefix, the SIM column is a simulated illustration and the clock
+is a 40-second presentation timer. None of these numbers are benchmarks or
+enter any performance or coverage aggregate. For a real audit run
+scripts/libc-suite.py --history 4724793f b928c723.
+"""
 
 import argparse
 import csv
@@ -15,6 +23,7 @@ from pathlib import Path
 
 from suite.catalog import CASES
 from suite.dependencies import select
+from suite.rules import RuleError, load_replay
 from suite.string_profile import (
     ROOT,
     TOOLS,
@@ -111,7 +120,7 @@ def profile(work, root, rows, role, flags, steps):
     return result
 
 
-def prepare(rules, before, after, dest):
+def prepare(rules, before, after, dest, seed=42):
     revs = [
         output(
             "git",
@@ -141,7 +150,8 @@ def prepare(rules, before, after, dest):
         + ", ".join(sorted(targets)),
         flush=True,
     )
-    steps = checkpoints(random.Random())
+    # Seeded pacing keeps the demo deterministic for a given recording.
+    steps = checkpoints(random.Random(seed))
     rows = recording()[: steps[-1]]
     with tempfile.TemporaryDirectory(dir=dest) as tmp:
         work = Path(tmp)
@@ -191,6 +201,10 @@ def prepare(rules, before, after, dest):
         writer.writerows(rows)
     summary = dict(
         mode="recorded comparisons",
+        kind="recorded playback",
+        excluded_from_aggregates=True,
+        timer="presentation timer (2 s per frame), not execution time",
+        pacing_seed=seed,
         source_rows=RECORDING_SIZE,
         coverage="musl and glibc are measured gcov branches. simulated_glibc is illustrative only.",
         revisions=revs,
@@ -215,29 +229,30 @@ def coverage(pair):
 
 
 def show(frames, summary):
+    print("\n[2/3] Recorded playback (presentation timer, not execution time)")
     print(
-        "\n[2/3] Differential Fuzzing"
-    )
-    print(
-        " Time   Inputs          musl    glibc       Match   Resolved   Unexpected",
+        " Timer  Inputs   musl measured   glibc measured   glibc SIM*"
+        "      Match   Resolved   Unexpected",
         flush=True,
     )
     start = time.monotonic()
     for f in frames:
         t = f["presentation_seconds"]
         time.sleep(max(0, start + t - time.monotonic()))
-        musl, glibc = (f"{n}/{total} ({n / total:5.1%})" for n, total in (f["musl"], f["glibc"]))
         print(
-            f"  {t:02d}s   {f['inputs']:6,d}  {musl:12}  "
-            f"{coverage(f['simulated_glibc']):12} {f['match']:6,d}   "
-            f"{f['resolved']:8,d}   {f['unexpected']:10,d}",
+            f"  {t:02d}s  {f['inputs']:6,d}   {coverage(f['musl']):14}  "
+            f"{coverage(f['glibc']):15}  {coverage(f['simulated_glibc']):14} "
+            f"{f['match']:6,d}   {f['resolved']:8,d}   {f['unexpected']:10,d}",
             flush=True,
         )
-    print("\n[3/3] Results")
+    print("  * SIM is a simulated illustration, not a measurement.")
+    print("\n[3/3] Results (recorded playback, excluded from benchmarks)")
     print(
         f"  {summary['inputs']:,} inputs | {summary['match']:,} match | {summary['resolved']:,} resolved | {summary['unexpected']:,} unexpected"
     )
-    print("  Measured branch coverage: musl 8/8 (100.0%), glibc 36/36 (100.0%)")
+    print(
+        f"  Measured branch coverage: musl {coverage(summary['musl'])}, glibc {coverage(summary['glibc'])}"
+    )
     r = summary["example"]
     if r:
         print(f"  Example #{r['index']}: {r['left']} vs {r['right']}")
@@ -249,23 +264,18 @@ def main():
     parser.add_argument("rules", type=Path)
     parser.add_argument("before")
     parser.add_argument("after")
+    parser.add_argument(
+        "--seed", type=int, default=42, help="Pacing seed for the prefix length (default 42)"
+    )
     args = parser.parse_args()
-    rules = json.loads(args.rules.read_text())
-    if (
-        not isinstance(rules, dict)
-        or rules.get("compare") not in ("sign", "exact")
-        or {k: v for k, v in rules.items() if k != "compare"}
-        != dict(
-            function="wmemcmp",
-            reference="glibc",
-            expected="signed_integer_order",
-        )
-    ):
-        parser.error("Use the wmemcmp recording rules with sign or exact comparison")
+    try:
+        rules = load_replay(args.rules)
+    except RuleError as error:
+        parser.error(str(error))
     os.chdir(ROOT)
     OUT.mkdir(exist_ok=True, parents=True)
     dest = Path(tempfile.mkdtemp(dir=OUT, prefix="run-"))
-    frames, summary = prepare(rules, args.before, args.after, dest)
+    frames, summary = prepare(rules, args.before, args.after, dest, args.seed)
     show(frames, summary)
     print(f"  Output: {dest}")
     return int(summary["unexpected"] > 0)

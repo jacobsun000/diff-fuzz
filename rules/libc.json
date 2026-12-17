@@ -1,0 +1,4436 @@
+[
+  {
+    "function": "a64l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "abs",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "access",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "acos",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "acosf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "acosh",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "acoshf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "acoshl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "acosl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "aligned_alloc",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "asctime",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "asctime_r",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "asin",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "asinf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "asinh",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "asinhf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "asinhl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "asinl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "asprintf",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "atan",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "atan2",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "atan2f",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "atan2l",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "atanf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "atanh",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "atanhf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "atanhl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "atanl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "atof",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "atoi",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "atol",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "atoll",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "bcmp",
+    "reference": "glibc",
+    "compare": "zero_nonzero",
+    "expected": "equal_or_different"
+  },
+  {
+    "function": "bcopy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "btowc",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "bzero",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "c16rtomb",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "c32rtomb",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "cabs",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cabsf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "cabsl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cacos",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cacosf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "cacosh",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cacoshf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "cacoshl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cacosl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "calloc",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "carg",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cargf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "cargl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "casin",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "casinf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "casinh",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "casinhf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "casinhl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "casinl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "catan",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "catanf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "catanh",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "catanhf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "catanhl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "catanl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cbrt",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cbrtf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "cbrtl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ccos",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ccosf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "ccosh",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ccoshf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "ccoshl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ccosl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ceil",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ceilf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "ceill",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cexp",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cexpf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "cexpl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cimag",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cimagf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "cimagl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "clearerr",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "clearerr_unlocked",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "clog",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "clogf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "clogl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cnd_broadcast",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "cnd_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "cnd_signal",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "cnd_timedwait",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "conj",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "conjf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "conjl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "copysign",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "copysignf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "copysignl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cos",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cosf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "cosh",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "coshf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "coshl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cosl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cpow",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cpowf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "cpowl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cproj",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "cprojf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "cprojl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "creal",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "crealf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "creall",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "crypt",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "crypt_r",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "csin",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "csinf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "csinh",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "csinhf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "csinhl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "csinl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "csqrt",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "csqrtf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "csqrtl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ctan",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ctanf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "ctanh",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ctanhf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "ctanhl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ctanl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ctime",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "ctime_r",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "difftime",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "div",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "dprintf",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "drem",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "dremf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "erf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "erfc",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "erfcf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "erfcl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "erff",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "erfl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "exp",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "exp10",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "exp10f",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "exp10l",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "exp2",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "exp2f",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "exp2l",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "expf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "expl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "explicit_bzero",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "expm1",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "expm1f",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "expm1l",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fabs",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fabsf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "fabsl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "faccessat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fclose",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fdim",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fdimf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "fdiml",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "feclearexcept",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fegetenv",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fegetexceptflag",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fegetround",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "feholdexcept",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "feof",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "feof_unlocked",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "feraiseexcept",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fesetenv",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fesetexceptflag",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fesetround",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fetestexcept",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "feupdateenv",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fflush",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fflush_unlocked",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "ffs",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "ffsl",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "ffsll",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fgetc",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fgetc_unlocked",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fgetpos",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fgets",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fgets_unlocked",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "finite",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "finitef",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "floor",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "floorf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "floorl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fma",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fmaf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "fmal",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fmax",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fmaxf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "fmaxl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fmemopen",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fmin",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fminf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "fminl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fmod",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fmodf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "fmodl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fnmatch",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fprintf",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fputc",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fputc_unlocked",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fputs",
+    "reference": "glibc",
+    "compare": "status_and_output",
+    "expected": "same_success_and_exact_output"
+  },
+  {
+    "function": "fputs_unlocked",
+    "reference": "glibc",
+    "compare": "status_and_output",
+    "expected": "same_success_and_exact_output"
+  },
+  {
+    "function": "fread",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fread_unlocked",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "frexp",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "frexpf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "frexpl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "fscanf",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fseek",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fseeko",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fsetpos",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fstat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fstatat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "ftell",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "ftello",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "ftruncate",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fwrite",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "fwrite_unlocked",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "getc",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "getc_unlocked",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "getdelim",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "getenv",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "getline",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "gmtime",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "gmtime_r",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "htonl",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "htons",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "hypot",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "hypotf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "hypotl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ilogb",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ilogbf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "ilogbl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "imaxabs",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "imaxdiv",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "index",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "inet_addr",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "inet_aton",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "inet_ntoa",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "inet_ntop",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "inet_pton",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "isalnum",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isalnum_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isalpha",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isalpha_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isascii",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isblank",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isblank_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iscntrl",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iscntrl_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isdigit",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isdigit_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isgraph",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isgraph_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "islower",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "islower_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isprint",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isprint_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "ispunct",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "ispunct_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isspace",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isspace_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isupper",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isupper_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswalnum",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswalnum_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswalpha",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswalpha_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswblank",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswblank_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswcntrl",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswcntrl_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswctype",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswctype_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswdigit",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswdigit_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswgraph",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswgraph_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswlower",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswlower_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswprint",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswprint_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswpunct",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswpunct_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswspace",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswspace_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswupper",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswupper_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswxdigit",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "iswxdigit_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isxdigit",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "isxdigit_l",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "j0",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "j0f",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "j1",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "j1f",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "jn",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "jnf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "l64a",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "labs",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "ldexp",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ldexpf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "ldexpl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ldiv",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "lgamma",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "lgamma_r",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "lgammaf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "lgammaf_r",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "lgammal",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "lgammal_r",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "link",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "linkat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "llabs",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "lldiv",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "llrint",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "llrintf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "llrintl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "llround",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "llroundf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "llroundl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "localtime",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "localtime_r",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "log",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "log10",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "log10f",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "log10l",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "log1p",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "log1pf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "log1pl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "log2",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "log2f",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "log2l",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "logb",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "logbf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "logbl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "logf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "logl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "lrint",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "lrintf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "lrintl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "lround",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "lroundf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "lroundl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "lseek",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "lstat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "malloc",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mblen",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mbrlen",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mbrtoc16",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mbrtoc32",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mbrtowc",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mbsinit",
+    "reference": "glibc",
+    "compare": "boolean",
+    "expected": "zero_or_nonzero"
+  },
+  {
+    "function": "mbsnrtowcs",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mbsrtowcs",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mbstowcs",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mbtowc",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "memalign",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "memccpy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "memchr",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "memcmp",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "memcpy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "memmem",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "memmove",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mempcpy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "memrchr",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "memset",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mkdir",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mkdirat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mktime",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "modf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "modff",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "modfl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "mtx_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mtx_lock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mtx_timedlock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mtx_trylock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "mtx_unlock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "nan",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "nanf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "nanl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "nearbyint",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "nearbyintf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "nearbyintl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "nextafter",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "nextafterf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "nextafterl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "nexttoward",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "nexttowardf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "nexttowardl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ntohl",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "ntohs",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "open",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "open_memstream",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "open_wmemstream",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "openat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_memalign",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawn_file_actions_addchdir_np",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawn_file_actions_addclose",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawn_file_actions_adddup2",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawn_file_actions_addfchdir_np",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawn_file_actions_addopen",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawn_file_actions_destroy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawn_file_actions_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawnattr_destroy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawnattr_getflags",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawnattr_getpgroup",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawnattr_getschedparam",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawnattr_getschedpolicy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawnattr_getsigdefault",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawnattr_getsigmask",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawnattr_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawnattr_setflags",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawnattr_setpgroup",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawnattr_setschedparam",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawnattr_setschedpolicy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawnattr_setsigdefault",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "posix_spawnattr_setsigmask",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pow",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "powf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "powl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "pread",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "preadv",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_destroy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_getdetachstate",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_getguardsize",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_getinheritsched",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_getschedparam",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_getschedpolicy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_getscope",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_getstack",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_getstacksize",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_setdetachstate",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_setguardsize",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_setinheritsched",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_setschedparam",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_setschedpolicy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_setscope",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_setstack",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_attr_setstacksize",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_barrier_destroy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_barrier_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_barrier_wait",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_barrierattr_destroy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_barrierattr_getpshared",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_barrierattr_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_barrierattr_setpshared",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_cond_broadcast",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_cond_destroy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_cond_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_cond_signal",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_cond_timedwait",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_condattr_destroy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_condattr_getclock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_condattr_getpshared",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_condattr_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_condattr_setclock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_condattr_setpshared",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_equal",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_getaffinity_np",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_getattr_default_np",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_getattr_np",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_getconcurrency",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_getcpuclockid",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_getname_np",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_getschedparam",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_getspecific",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_key_create",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_key_delete",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_kill",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutex_destroy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutex_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutex_lock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutex_timedlock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutex_trylock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutex_unlock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutexattr_destroy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutexattr_getprotocol",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutexattr_getpshared",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutexattr_getrobust",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutexattr_gettype",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutexattr_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutexattr_setprotocol",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutexattr_setpshared",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutexattr_setrobust",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_mutexattr_settype",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_rwlock_destroy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_rwlock_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_rwlock_rdlock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_rwlock_timedrdlock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_rwlock_timedwrlock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_rwlock_tryrdlock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_rwlock_trywrlock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_rwlock_unlock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_rwlock_wrlock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_rwlockattr_destroy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_rwlockattr_getpshared",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_rwlockattr_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_rwlockattr_setpshared",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_self",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_setcancelstate",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_setcanceltype",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_setname_np",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_setspecific",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_spin_destroy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_spin_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_spin_lock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_spin_trylock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pthread_spin_unlock",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "putc",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "putc_unlocked",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "putenv",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pwrite",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "pwritev",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "read",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "readv",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "realloc",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "reallocarray",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "regcomp",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "regexec",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "remainder",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "remainderf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "remainderl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "remove",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "remquo",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "remquof",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "remquol",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "rename",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "renameat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "rewind",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "rindex",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "rint",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "rintf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "rintl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "round",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "roundf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "roundl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "scalb",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "scalbf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "scalbln",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "scalblnf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "scalblnl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "scalbn",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "scalbnf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "scalbnl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "secure_getenv",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "sem_destroy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "sem_getvalue",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "sem_init",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "sem_post",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "sem_timedwait",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "sem_trywait",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "sem_wait",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "setenv",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "sigaddset",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "sigdelset",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "sigemptyset",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "sigfillset",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "sigismember",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "significand",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "significandf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "sin",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "sincos",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "sincosf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "sincosl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "sinf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "sinh",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "sinhf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "sinhl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "sinl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "snprintf",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "sprintf",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "sqrt",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "sqrtf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "sqrtl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "sscanf",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "stat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "stpcpy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "stpncpy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strcasecmp",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "strcasecmp_l",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "strcasestr",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strcat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strchr",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strchrnul",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strcmp",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "strcoll",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "strcoll_l",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "strcpy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strcspn",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strdup",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strerror",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strerror_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strftime",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strftime_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strlcat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strlcpy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strlen",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strncasecmp",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "strncasecmp_l",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "strncat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strncmp",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "strncpy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strndup",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strnlen",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strpbrk",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strptime",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strrchr",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strsep",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strsignal",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strspn",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strstr",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strtod",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strtod_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strtof",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strtof_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strtoimax",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strtok",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strtok_r",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strtol",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strtold",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strtold_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strtoll",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strtoul",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strtoull",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strtoumax",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strverscmp",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "strxfrm",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "strxfrm_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "swab",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "swprintf",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "swscanf",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "symlink",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "symlinkat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "tan",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "tanf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "tanh",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "tanhf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "tanhl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "tanl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "tgamma",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "tgammaf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "tgammal",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "thrd_current",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "thrd_equal",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "thrd_sleep",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "timegm",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "toascii",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "tolower",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "tolower_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "toupper",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "toupper_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "towctrans",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "towctrans_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "towlower",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "towlower_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "towupper",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "towupper_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "trunc",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "truncate",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "truncf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "truncl",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "tss_create",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "tss_get",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "tss_set",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "ungetc",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "unlink",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "unlinkat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "unsetenv",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcpcpy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcpncpy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcrtomb",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcscasecmp",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "wcscasecmp_l",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "wcscat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcschr",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcscmp",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "wcscoll",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "wcscoll_l",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "wcscpy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcscspn",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcsdup",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcsftime",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcsftime_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcslen",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcsncasecmp",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "wcsncasecmp_l",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "wcsncat",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcsncmp",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "wcsncpy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcsnlen",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcsnrtombs",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcspbrk",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcsrchr",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcsrtombs",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcsspn",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcsstr",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcstod",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcstof",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcstoimax",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcstok",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcstol",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcstold",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcstoll",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcstombs",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcstoul",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcstoull",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcstoumax",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcswcs",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcswidth",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcsxfrm",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcsxfrm_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wctob",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wctomb",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wctrans",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wctrans_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wctype",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wctype_l",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wcwidth",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wmemchr",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wmemcmp",
+    "reference": "glibc",
+    "compare": "sign",
+    "expected": "signed_integer_order"
+  },
+  {
+    "function": "wmemcpy",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wmemmove",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "wmemset",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "write",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "writev",
+    "reference": "glibc",
+    "compare": "full",
+    "expected": "exact"
+  },
+  {
+    "function": "y0",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "y0f",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "y1",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "y1f",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  },
+  {
+    "function": "yn",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-13"
+  },
+  {
+    "function": "ynf",
+    "reference": "glibc",
+    "compare": "tolerance",
+    "expected": "componentwise_abs_rel_2e-6"
+  }
+]

@@ -122,6 +122,37 @@ def closure(defined, references, changed):
         affected.update(callers)
 
 
+def explain(defined, references, changed):
+    """Caller paths for every affected symbol, as a breadth-first witness.
+
+    An object is reached when it references a name defined by a reached
+    object, which yields the same set as closure(). Each path lists symbols
+    from the affected symbol down to a definition in a changed object.
+    """
+    users = {}
+    for obj, uses in references.items():
+        for name in uses:
+            users.setdefault(name, []).append(obj)
+    origin = {obj: None for obj in changed if obj in defined}
+    queue = sorted(origin)
+    while queue:
+        obj = queue.pop(0)
+        for name in sorted(defined.get(obj, ())):
+            for user in sorted(users.get(name, ())):
+                if user not in origin:
+                    origin[user] = (obj, name)
+                    queue.append(user)
+    paths = {}
+    for obj in origin:
+        chain, cursor = [], obj
+        while origin[cursor] is not None:
+            cursor, name = origin[cursor]
+            chain.append(name)
+        for name in defined.get(obj, ()):
+            paths[name] = [name, *chain, "changed:" + cursor]
+    return paths
+
+
 def analyze(root, files, refresh):
     changed = {str(Path("obj", f).with_suffix(".lo")) for f in files}
     # Historical trees are immutable. The installed archive fingerprints
@@ -164,7 +195,11 @@ def analyze(root, files, refresh):
         obj = str(Path("obj", f).with_suffix(".lo"))
         if not defined.get(obj, set()).intersection(names):
             raise ValueError("No confirmed clangd definition for " + f)
-    result = {"symbols": symbols, "affected": sorted(closure(defined, refs, changed))}
+    affected = closure(defined, refs, changed)
+    paths = explain(defined, refs, changed)
+    if set(paths) != affected:
+        raise ValueError("Inconsistent caller paths")
+    result = {"symbols": symbols, "affected": sorted(affected), "paths": paths}
     with tempfile.NamedTemporaryFile(dir=root, delete=False, mode="w") as tmp:
         json.dump(result, tmp)
     Path(tmp.name).replace(cache)
@@ -172,6 +207,13 @@ def analyze(root, files, refresh):
 
 
 def select(roots, revisions, names, refresh=False):
+    """Selected API names and an analysis record.
+
+    The record lists changed files, clangd symbols per side and, for each
+    selected API, the side and caller path that selected it. Unsupported
+    changes, failed analysis and empty selections fall back to every name
+    with a "fallback" reason.
+    """
     files = subprocess.check_output(
         [
             "git",
@@ -192,7 +234,15 @@ def select(roots, revisions, names, refresh=False):
         selected = names & affected
         if not selected:
             raise ValueError("No registered API in closure")
-        return selected, {"files": files, "sides": sides}
+        reasons = {
+            name: [
+                {"side": i, "path": side.get("paths", {}).get(name)}
+                for i, side in enumerate(sides)
+                if name in side["affected"]
+            ]
+            for name in sorted(selected)
+        }
+        return selected, {"files": files, "sides": sides, "reasons": reasons}
     except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
         return names, {"fallback": str(error), "files": files}
 

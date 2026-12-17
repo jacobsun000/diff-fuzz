@@ -1,20 +1,6 @@
-[
-  {
-    "function": "wmemcmp",
-    "reference": "glibc",
-    "compare": "sign",
-    "expected": "signed_integer_order"
-  },
-  {
-    "function": "wcsstr",
-    "reference": "glibc",
-    "compare": "full",
-    "expected": "exact"
-  },
-  {
-    "function": "wcswcs",
-    "reference": "glibc",
-    "compare": "full",
-    "expected": "exact"
-  }
-]
+{
+  "function": "wmemcmp",
+  "reference": "glibc",
+  "compare": "sign",
+  "expected": "signed_integer_order"
+}

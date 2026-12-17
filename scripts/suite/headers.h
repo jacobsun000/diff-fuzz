@@ -69,7 +69,10 @@
 #include <setjmp.h>
 #include <sys/signalfd.h>
 #include <sys/auxv.h>
+/* Absent before musl 1.1.20; getrandom is then unavailable as well. */
+#if __has_include(<sys/random.h>)
 #include <sys/random.h>
+#endif
 #include <sys/syscall.h>
 #include <monetary.h>
 #include <sys/ioctl.h>
