@@ -1,0 +1,136 @@
+{
+  "schema": "history-manifest-v1",
+  "description": "Historical musl parent/child pairs replayed against the pinned glibc for full and incremental differential testing.",
+  "reference": {
+    "library": "glibc",
+    "revision": "36f2487f13e3540be9ee0fb51876b1da72176d3f"
+  },
+  "config": {
+    "seeds": [42, 43, 44],
+    "cases": 10000,
+    "seconds": 1.0,
+    "repeats": 5,
+    "cache_conditions": ["cold", "reuse", "warm"],
+    "timing_seed": 42,
+    "jobs": 12,
+    "batch": 256,
+    "time_batch": 32,
+    "shrink_attempts": 200
+  },
+  "pairs": [
+    {
+      "id": "wmemcmp-extremes",
+      "before": "4724793f96b163e95cb15e1b7374ff2b0434ed15",
+      "after": "b928c7234f62c35a9b4927586ff4c3cbf6e513b5",
+      "label": "known-fix",
+      "role": "Known ordering fix in a changed function with two callers.",
+      "rationale": "wmemcmp returned the difference of two wchar_t values, which overflows for WCHAR_MIN against WCHAR_MAX. The commit returns -1 or 1 instead.",
+      "expect": {
+        "selection_includes": ["wmemcmp", "wcsstr", "wcswcs"],
+        "fallback": false,
+        "fixture_changes": ["wmemcmp"],
+        "fuzz_changes": ["wmemcmp|resolved"],
+        "verified_by": "ISO C 7.29.4.4.5 compares wchar_t values as integers, so wmemcmp(&WCHAR_MIN, &WCHAR_MAX, 1) must be negative; glibc returns -1 and the parent returns 1."
+      }
+    },
+    {
+      "id": "strtol-base-one",
+      "before": "786fda875a901dc1807289c940338487854cd3ba",
+      "after": "809ff8cf90254921ea38eb6fa1ce326d9008513b",
+      "label": "known-fix",
+      "role": "Caller-impact case: the change is in the internal __intscan helper and reaches strtol only through callers.",
+      "rationale": "Base 1 is not a supported base. The commit makes __intscan fail with EINVAL, which changes strtol's consumed length for inputs such as \"0\" in base 1.",
+      "expect": {
+        "selection_includes": ["strtol"],
+        "fallback": false,
+        "fixture_changes": [],
+        "fuzz_changes": ["strtol|resolved"],
+        "verified_by": "POSIX strtol requires EINVAL for an unsupported base and no conversion; glibc leaves the subject unconsumed. The fixture table has no base-1 example, so only fuzzing can expose this change."
+      }
+    },
+    {
+      "id": "shgetc-pushback",
+      "before": "b287cd745c2243f8e5114331763a5a9813b5f6ee",
+      "after": "086542fb5bc88f590547147365630b9a44df223b",
+      "label": "caller-impact",
+      "role": "Caller-impact control: a scanf helper used by strtol through __intscan.",
+      "rationale": "The pushback store in __shgetc now depends on the buffer position. String-backed parsing already had the character in place, so strtol results should not change.",
+      "expect": {
+        "selection_includes": ["strtol"],
+        "fallback": false,
+        "fixture_changes": [],
+        "fuzz_changes": [],
+        "verified_by": "Commit message: the condition only differs for unbuffered and fmemopen streams; strtol reads from a string buffer."
+      }
+    },
+    {
+      "id": "strstr-shift",
+      "before": "04e18b61dfde85e34ddea15e4a7d49f24c47bb73",
+      "after": "122d67f846cb0be2c9e1c3880db9eb9545bbe38c",
+      "label": "control",
+      "role": "Behavior-preserving optimization of the two-way substring search.",
+      "rationale": "Only the bad-character shift of the two-way algorithm changes; matches and offsets must stay the same.",
+      "expect": {
+        "selection_includes": ["strstr"],
+        "fallback": false,
+        "fixture_changes": [],
+        "fuzz_changes": [],
+        "verified_by": "Commit message: optimization only. Any change in strstr results would be a regression."
+      }
+    },
+    {
+      "id": "strstr-comment",
+      "before": "b67d56c7b3b0f84360db749aa6f431a07761d9c8",
+      "after": "c53e9b239418eb3e0e8be256abd0f6ad7608bbcf",
+      "label": "control",
+      "role": "Comment-only change. Selection still includes the edited unit.",
+      "rationale": "The diff edits one comment in strstr.c.",
+      "expect": {
+        "selection_includes": ["strstr"],
+        "fallback": false,
+        "fixture_changes": [],
+        "fuzz_changes": [],
+        "verified_by": "The diff contains no code change."
+      }
+    },
+    {
+      "id": "string-aliasing",
+      "before": "8cd738bbee3b4e60a99b71599c338bf444070f18",
+      "after": "4d0a82170a25464c39522d7190b9fe302045ddb2",
+      "label": "fallback",
+      "role": "Conservative fallback: memmove.c is not compiled on x86-64 (assembly replaces it), so the analysis cannot confirm the changed units.",
+      "rationale": "May-alias word access in eight string functions, including strlen, memchr and strchrnul. Results should not change.",
+      "expect": {
+        "selection_includes": [],
+        "fallback": true,
+        "fixture_changes": [],
+        "fuzz_changes": [],
+        "verified_by": "Commit message: aliasing fix only; behavior is unchanged where the old code compiled correctly."
+      }
+    },
+    {
+      "id": "string-header",
+      "before": "6be76895f6863100a311d474a42abdbb6466189d",
+      "after": "725e17ed6dff4d0cd22487bb64470881e86a92e7",
+      "label": "fallback",
+      "role": "Conservative fallback: a public header changes.",
+      "rationale": "Removes a non-prototype basename declaration from string.h. No library code changes.",
+      "expect": {
+        "selection_includes": [],
+        "fallback": true,
+        "fixture_changes": [],
+        "fuzz_changes": [],
+        "verified_by": "Header-only diff."
+      }
+    },
+    {
+      "id": "strstr-overflow",
+      "before": "4486c579cbf0d989080705f515d08cb48636ba88",
+      "after": "593caa456309714402ca4cb77c3770f4c24da9da",
+      "label": "unlabeled",
+      "role": "Unlabeled: a signed-overflow fix without an independently verified expectation.",
+      "rationale": "Shifts of promoted unsigned char values in strstr and memmem. The old code relied on benign undefined behavior.",
+      "expect": null
+    }
+  ]
+}
