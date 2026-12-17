@@ -174,6 +174,77 @@ dependencies. The full audit is the default for historical comparisons.
 The reported sample is one historical fix. It cannot establish a general
 detection rate or speedup.
 
+## History matrix
+
+Run `hist-20261216-211453`, reproduced with
+`python3 -B scripts/evaluate-history.py --manifest experiments/history.json`
+(manifest SHA-256 in the report). The compact evidence is in
+[experiments/evidence/hist-20261216-211453.md](../experiments/evidence/hist-20261216-211453.md)
+and `.json`; the full report, raw rows, corpora and command log stay under
+`build/history/hist-20261216-211453/`. Machine: AMD Ryzen 5 5600X, 12 usable
+CPUs, 32 GB, GCC 16.2.1, 12 jobs, glibc 36f2487f. The run was accepted:
+no contract gaps, no incomplete runs, every finding replayed on all three
+workers outside the timed windows and every labeled expectation held.
+
+Two denominators are kept apart. The fixture audit covers all 739 catalog
+APIs and 2,473 examples (older revisions exclude functions they do not
+export; each pair lists them with reasons). Mutation campaigns cover only the
+16 adapter APIs; fixture-only APIs are never counted as fuzzed.
+
+| Pair (parent → child) | Label | Selected adapters | Fixture changes | Fuzz changes (3 seeds, both policies) |
+| --- | --- | --- | --- | --- |
+| 4724793f → b928c723 wmemcmp | known fix | wmemcmp, wcsstr, wcswcs | wmemcmp | wmemcmp resolved |
+| 786fda87 → 809ff8cf strtol base 1 | known fix | strtol | none | strtol resolved |
+| b287cd74 → 086542fb shgetc | caller impact | strtol (via `__intscan`) | none | none |
+| 04e18b61 → 122d67f8 strstr | control | strstr | none | none |
+| b67d56c7 → c53e9b23 strstr comment | control | strstr | none | none |
+| 8cd738bb → 4d0a8217 memmove aliasing | fallback | all 16 (unit not compiled on x86-64) | none | none |
+| 6be76895 → 725e17ed header | fallback | all 16 (header change) | none | none |
+| 4486c579 → 593caa45 strstr overflow | unlabeled | strstr | none | none |
+
+Fixed-count campaigns used 10,000 inputs per API with seeds 42, 43 and 44.
+On every shared API the full and incremental runs produced identical ordered
+input and outcome digests, and no full run found a change outside the
+selection (0 confirmed misses, 0 skipped changes, 0 false alarms on labeled
+pairs). Two distinct changes were found. The wmemcmp fix produced about
+1,100 triggering inputs per seed; a separate `magnitude-only` key counts
+inputs whose sign stayed the same while the musl magnitude changed (for
+example −32 → −1), which are not ordering changes. The strtol base-1 fix was
+found by every campaign (199 triggering inputs per seed) although no fixture
+example uses base 1. The fixed-time campaigns (1 s per API) found the same
+two changes; overshoot stayed below 6 ms per API.
+
+`pthread_mutexattr_getprotocol` fails identically (status 3) in both old
+revisions of two pairs; the audit reports it as an unresolved execution error
+in a skipped function, not as a change.
+
+Timings are medians of five repeats with alternating policy order. Each
+repeat starts from its own cache snapshot. Measured time is analysis plus
+campaign execution; end-to-end time adds worker preparation and process
+startup.
+
+| Pair | Cache | Full measured (s) | Incremental measured (s) | Paired speedup median [min, max] | End-to-end full / incr. (s) |
+| --- | --- | ---: | ---: | --- | --- |
+| wmemcmp | cold | 1.574 | 1.432 | 1.10 [1.09, 1.13] | 11.45 / 11.21 |
+| wmemcmp | reuse | 1.639 | 1.427 | 1.14 [1.10, 1.43] | 5.79 / 5.58 |
+| wmemcmp | warm | 1.597 | 0.747 | 2.14 [2.12, 2.34] | 2.04 / 1.19 |
+| strstr shift | warm | 1.822 | 0.722 | 2.52 [2.50, 2.53] | 2.27 / 1.17 |
+| memmove fallback | warm | 1.851 | 1.884 | 0.99 [0.97, 1.02] | 2.32 / 2.34 |
+
+Cold means an empty worker cache and fresh dependency analysis; reuse keeps
+the parent and glibc objects but rebuilds the child and recomputes analysis;
+warm reuses everything for an identical pair. The roughly 0.7 s dependency
+analysis dominates the incremental cost unless it is cached, so the cold and
+reuse gains are small and fallbacks are as slow as the full run. Worker
+preparation (5-10 s cold) is outside the measured window. All timings apply
+to this machine and workload; eight pairs cannot establish a general
+detection rate or speedup.
+
+Earlier fixture-only results in the previous section remain as historical
+context. They include the case where fresh analysis cost more than full
+execution. The former presentation figures of 43 min 10 s and 41.8 s had no
+recorded raw run and have been replaced by the measurements above.
+
 ## Controlled arithmetic experiment
 
 The independent byte experiment uses Clang SanitizerCoverage and UBSan.

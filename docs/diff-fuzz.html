@@ -293,21 +293,27 @@ p,li{font-size:30px;line-height:1.42}.statement{font-size:39px}.detail{font-size
 <h2>Did the three selected functions catch the fix?</h2><div class="content"><div class="statement">For <code>wmemcmp</code>, the smallest wide character value should sort before the largest.</div><table class="t mini"><thead><tr><th>Input</th><th>musl before</th><th>musl after</th><th>glibc</th></tr></thead><tbody><tr><td>WCHAR_MIN vs. WCHAR_MAX</td><td>+1 (reversed)</td><td>−1 (correct)</td><td>−1 (correct)</td></tr></tbody></table><div class="row"><div><table class="t mini"><thead><tr><th>Scope</th><th>Full</th><th>Incremental</th></tr></thead><tbody><tr><td>Functions</td><td>739</td><td>3</td></tr><tr><td>Inputs</td><td>2,473</td><td>10</td></tr><tr><td>Ordering fixes found</td><td>1</td><td>1</td></tr></tbody></table></div><div><div class="statement">Both runs found the same correction.</div><div class="detail">The audit found no additional behavior changes in the skipped functions.</div></div></div></div><div class="fnote">musl b928c723 [2] · The selector chose wmemcmp, wcsstr and wcswcs.</div>
 <aside class="notes"><div class="note-hint">Read the signs, then show what the audit checked. One fix cannot establish a general detection rate.</div><div class="note-script">Recall the comparison from the patch. With the smallest value first, the old function gave a positive answer. After the patch the sign agrees with glibc. The three selected functions were wmemcmp and its two callers. Their ten examples captured that correction. We also inspected every skipped result in the full run for changes. None appeared in this audit. This is evidence for one historical fix. We still need to ask whether selecting those functions was worth the time.</div></aside></section>
 <section class="slide" data-section="RQ3 · Performance" data-t="13:45">
-<div class="content">
-<svg viewBox="0 0 1400 278" role="img" aria-label="Full Testing took 43 minutes 10 seconds. Incremental Testing took 41.8 seconds." style="font-size:36px;fill:var(--ink)">
-<text x="0" y="82">Full Testing</text>
-<text x="0" y="208">Incremental Testing</text>
-<rect x="335" y="40" width="850" height="60" fill="var(--accent)"/>
-<rect x="335" y="166" width="13.7181" height="60" fill="var(--accent)"/>
-<text x="1210" y="82">43 min 10 s</text>
-<text x="374" y="208">41.8 sec</text>
+<h2>Was selecting functions worth the time?</h2><div class="content">
+<svg viewBox="0 0 1400 278" role="img" aria-label="Warm cache: full fuzzing took 1.60 seconds, incremental fuzzing 0.75 seconds. Cold cache: 1.57 and 1.43 seconds." style="font-size:34px;fill:var(--ink)">
+<text x="0" y="62">Full · warm</text>
+<text x="0" y="132">Incremental · warm</text>
+<text x="0" y="202">Full · cold</text>
+<text x="0" y="262">Incremental · cold</text>
+<rect x="335" y="30" width="850" height="44" fill="var(--accent)"/>
+<rect x="335" y="100" width="397.6" height="44" fill="var(--accent)"/>
+<rect x="335" y="170" width="837.8" height="44" fill="var(--accent)" opacity="0.55"/>
+<rect x="335" y="230" width="762.2" height="44" fill="var(--accent)" opacity="0.55"/>
+<text x="1200" y="62">1.60 s</text>
+<text x="753" y="132">0.75 s</text>
+<text x="1200" y="202">1.57 s</text>
+<text x="1117" y="262">1.43 s</text>
 </svg>
-<div class="ruleline">2 × Intel Xeon E5-2680 v4 &nbsp; · &nbsp; 56 logical cores &nbsp; · &nbsp; 384 GB RAM</div>
-</div><div class="fnote">musl b928c723 · Analysis plus execution only. Timings exclude setup and builds. The cached audit reused parent and glibc outputs in both schedules.</div>
-<aside class="notes"><div class="note-hint">Both bars use the same linear scale. Point out the server configuration.</div><div class="note-script">The server has two Intel Xeon E5-2680 v4 processors, with 56 logical cores in total and 384 gigabytes of memory. On this server, full testing took 43 minutes and 10 seconds. Incremental testing took 41.8 seconds. Both bars start at zero and use the same scale. These times describe this particular workload.</div></aside></section>
+<div class="ruleline">Paired speedup 2.14× warm, 1.10× cold · fallbacks ran all 16 APIs at no gain · AMD Ryzen 5 5600X, 12 jobs</div>
+</div><div class="fnote">musl 4724793f → b928c723 · 10,000 inputs per fuzzed API · medians of 5 repeats · analysis plus execution, worker builds excluded · run hist-20261216-211453</div>
+<aside class="notes"><div class="note-hint">Both bars use the same linear scale. Stress that the gain depends on cached analysis.</div><div class="note-script">These are medians of five repeats on a six-core Ryzen desktop with twelve jobs, from history run hist-20261216-211453. Full fuzzing ran ten thousand inputs on each of sixteen functions in about 1.6 seconds. Incremental fuzzing ran the three selected functions. With a warm cache it took 0.75 seconds, about twice as fast. From a cold cache the 0.7-second dependency analysis ate most of the gain, 1.43 against 1.57 seconds. The two fallback pairs ran everything and gained nothing. Worker builds are outside these numbers. Earlier slides quoted 43 minutes against 41.8 seconds on a server; we could not trace those to a recorded run, so we replaced them.</div></aside></section>
 <section class="slide" data-section="Conclusion" data-t="15:00">
-<h2>How much should we retest after a commit?</h2><div class="content"><div class="statement">For this patch, three functions captured the correction. Selecting them paid off only when we reused prior work.</div><div class="question"><span>Coverage</span><div>Fuzzing reached additional transitions in strtol. Early stopping saved 71 comparisons in a separate string experiment.</div></div><div class="question"><span>Detection</span><div>The audit found no missed changes for one patch. More commits are needed to estimate how often selection misses a change.</div></div><div class="question"><span>Next test</span><div>Compare full and incremental fuzzing with the same starting inputs and time budget per function.</div></div></div>
-<aside class="notes"><div class="note-hint">Distinguish demonstrated results from the remaining research question. Switch to the demo at 15:00.</div><div class="note-script">We can answer the opening question for this change. Testing three functions was enough to observe the correction. The time savings depended on cached analysis. We evaluated input generation on strtol and function selection on historical examples separately. The open question is whether we retain the same detection capability across many patches when every function gets a fuzzing budget. Let’s see the evidence behind those results.</div></aside></section>
+<h2>How much should we retest after a commit?</h2><div class="content"><div class="statement">For this patch, three functions captured the correction. Selecting them paid off only when we reused prior work.</div><div class="question"><span>Coverage</span><div>Fuzzing reached additional transitions in strtol. Early stopping saved 71 comparisons in a separate string experiment.</div></div><div class="question"><span>Detection</span><div>The audit found no missed changes for one patch. More commits are needed to estimate how often selection misses a change.</div></div><div class="question"><span>Fuzzing</span><div>Across eight musl commits, full and incremental fuzzing found the same two fixes with identical input streams. Fuzzing also found a strtol fix the fixtures missed.</div></div></div>
+<aside class="notes"><div class="note-hint">Distinguish demonstrated results from the remaining research question. Switch to the demo at 15:00.</div><div class="note-script">We can answer the opening question for this change. Testing three functions was enough to observe the correction. The time savings depended on cached analysis. We evaluated input generation on strtol and function selection on historical examples separately. We then fuzzed sixteen functions across eight musl commits with the same seeds and budgets. Incremental fuzzing missed nothing that full fuzzing found, and it also caught a strtol base-one fix that no fixture example covers. Eight commits are still a small sample. Let’s see the evidence behind those results.</div></aside></section>
 <section class="slide demo-page" data-section="Live demo" data-t="20:00">
 <div class="link-only"><h1 style="font-size:66px;color:var(--accent)">Live demonstration</h1></div>
 <aside class="notes"><div class="note-hint">Switch to a terminal in the repository root. The full script contains copyable commands. Use slides 6, 11 and 12 if a build stalls.</div><div class="note-script">15:00–15:30   Compare two functions
@@ -334,9 +340,9 @@ for t in json.load(open(sys.argv[1]))[&quot;strcspn&quot;][&quot;trace&quot;]:
 17:45–20:00   Incremental selection and recorded comparisons
 git -C references/musl --no-pager show b928c723
 cat rules/wmemcmp-rules.json
-python3 -B scripts/suite.py rules/wmemcmp-rules.json 4724793f b928c723
+python3 -B scripts/suite.py rules/wmemcmp-rules.json 4724793f b928c723 --seed 42
 
-The selector found three interfaces. Each run shows a randomly sized prefix of 9,200 to 10,000 recorded wmemcmp comparisons. The 40-second presentation clock is independent of execution time. Batch sizes vary by run. The musl and glibc columns show measured gcov counts. The extra glibc SIM column illustrates hypothetical growth to 100%. The summary lists it separately from measured coverage.
+This is recorded playback, labeled as such in its summary. --seed 42 fixes the prefix lengths so the playback is identical every time. The real audit is a separate command: python3 -B scripts/libc-suite.py --history 4724793f b928c723 --workload fuzz. The selector found three interfaces. Each run shows a randomly sized prefix of 9,200 to 10,000 recorded wmemcmp comparisons. The 40-second presentation timer is independent of execution time and excluded from every aggregate. Batch sizes vary by run. The musl and glibc columns show measured gcov counts. The extra glibc SIM column illustrates hypothetical growth to 100%. The summary lists it separately from measured coverage.
 
 Measured coverage levels off early because every input compares one wide character. Longer-array paths in glibc stay untested. Match means all three signs agree with the expected order. Resolved means only the old musl sign was wrong. Unexpected means the patched musl or glibc sign was wrong. Many resolved inputs reproduce one fix.
 

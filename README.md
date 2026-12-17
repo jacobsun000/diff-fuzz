@@ -89,6 +89,14 @@ input identities, a valid saved digest and enough observations. For example:
 python3 scripts/libc-suite.py --history b928c723^ b928c723 --mode incremental --baseline "$BASELINE"
 ```
 
+Comparison rules live in `rules/libc.json`, one entry per registered API
+(function, reference, compare, expected). `--rules FILE` loads another
+catalog; the runner rejects duplicates, unregistered or missing functions and
+any rule that disagrees with the comparator. `rules/wmemcmp-rules.json` is a
+single-object rule for the recorded wmemcmp playback (`scripts/suite.py`).
+Old revisions can lack newer functions; `--skip-unavailable` excludes
+functions that the revision does not export and lists them with reasons.
+
 Use trusted local revisions and immutable build trees. Worker cache keys
 cover the generated source, linker script, installed headers and archives,
 and compiler version. Analysis uses object references and clangd symbols
@@ -104,6 +112,63 @@ failure. Known cross-library differences are reported. For --branches,
 the pinned strtol implementation units are replayed separately with gcov.
 This is the only measured branch denominator. If the build paths or compiler
 change, regenerate the instrumentation manifest with scripts/build-coverage.py.
+
+## Coverage-guided history campaigns
+
+`--workload fuzz` replaces the fixture examples with coverage-guided
+campaigns for the 16 APIs that have validated adapters: strtol, strlen,
+strnlen, strcmp, strncmp, memcmp, strchr, strrchr, memchr, strstr, strspn,
+strcspn, strpbrk, wmemcmp, wcsstr and wcswcs. Other catalog APIs stay
+fixture-only and are never counted as fuzzed. Fixture mode, its options and
+its exit codes are unchanged.
+
+```sh
+python3 -B scripts/libc-suite.py --history 4724793f b928c723 --workload fuzz
+python3 -B scripts/libc-suite.py --history 4724793f b928c723 --workload fuzz \
+    --mode incremental --seed 43 --fuzz-seconds 1
+python3 -B scripts/evaluate-history.py --manifest experiments/history.json
+```
+
+Each campaign runs three persistent workers (musl before, musl after, glibc)
+under the same environment (`LC_ALL=C`, `TZ=UTC`, CPU, address-space and
+core limits). The Rust driver `target/release/fuzz-campaign` owns
+generation, mutation, feedback, replay and shrinking; Python only schedules.
+Every worker links the native library function plus a trace-PC copy of the
+same implementation units, renamed per API, revision and library. An input
+is retained when any worker reaches a new transition. glibc's x86-64 string
+functions are optimized assembly selected by ifunc; their feedback comes
+from the generic C units and the report says so. Differential results
+always use the native function. A worker whose instrumented copy has no
+transitions, or reaches files outside the intended units, is an execution
+error.
+
+Results keep the raw outputs and a semantic view separately: ordering APIs
+compare signs, and strtol compares value, consumed length and ERANGE (the
+glibc endptr is unset on EINVAL; musl reports EINVAL on an empty subject).
+The fuzz worker defines `_DEFAULT_SOURCE` rather than `_GNU_SOURCE`, so glibc
+links the classic `strtol`; with `_GNU_SOURCE` glibc 2.38 redirects to the C23
+`__isoc23_strtol`, which also accepts `0b` prefixes. The fixture worker still
+uses `_GNU_SOURCE`.
+A sign-preserving magnitude change between the musl revisions is reported as
+`magnitude-only`, not as an ordering change. Crashes, timeouts, malformed
+output and invalid inputs are counted per worker. The default `--mode audit`
+runs both policies and fails if the incremental run omits a change found by
+the full run or disagrees on a shared API stream.
+
+The per-API stream depends only on `--seed`, the API name, the batch size and
+the frozen corpus. `--corpus DIR` names a corpus that is read but never
+written; `scripts/evaluate-history.py` freezes a copy of its persistent
+store per pair, runs both policies from it and merges new inputs only after
+both finish. Worker builds are cached under `build/suite/fuzz-cache` by
+compiler arguments, source digests, compiler version and layout.
+
+`scripts/evaluate-history.py` runs the matrix in `experiments/history.json`:
+the fixture audit, fixed-count campaigns (10,000 inputs per API, seeds 42-44),
+fixed-time campaigns (1 s per API), five timing repeats under cold, reused
+and warm caches with alternating policy order, out-of-window replay and
+minimization of every distinct finding, and the byte arithmetic check. It
+writes `build/history/<run-id>/report.{json,md}` and a compact copy under
+`experiments/evidence/`. See [the measured results](docs/libc-evaluation.md#history-matrix).
 
 ## Controlled coverage-guided differential fuzzing
 
@@ -194,9 +259,10 @@ to approximately twice the attempt budget times the per-worker timeout.
 cargo test --offline
 cargo fmt --check
 cargo clippy --offline --all-targets -- -D warnings
-bash -n scripts/build-libs.sh scripts/build-workers.sh scripts/compare.sh scripts/fuzz-strtol.sh
-python3 -B tests/test_libc_suite.py
+bash -n scripts/build-libs.sh scripts/build-workers.sh scripts/compare.sh scripts/fuzz-strtol.sh scripts/fuzz-coverage.sh
+python3 -B -m unittest discover -s tests
 python3 -B experiments/byte_ops/test_evaluate.py
+python3 scripts/check-coverage.py
 bash scripts/fuzz-strtol.sh --seed 42 --cases 10000 --max-len 1024
 ```
 
